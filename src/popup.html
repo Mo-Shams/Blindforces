@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg-color: #1e1e1e;
+      --panel-bg: #2d2d2d;
+      --text-main: #e0e0e0;
+      --text-muted: #888;
+      --border-color: #444;
+      --accent: #3e8e41;
+      --btn-bg: #444;
+      --btn-hover: #555;
+    }
+    [data-theme="light"] {
+      --bg-color: #f5f5f5;
+      --panel-bg: #ffffff;
+      --text-main: #333333;
+      --text-muted: #666;
+      --border-color: #cccccc;
+      --accent: #005A9C;
+      --btn-bg: #e0e0e0;
+      --btn-hover: #d0d0d0;
+    }
+    
+    body { width: 320px; padding: 15px; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg-color); color: var(--text-main); margin: 0; transition: background 0.3s, color 0.3s; }
+    
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
+    h2 { margin: 0; font-size: 18px; font-weight: 600; }
+    
+    /* --- The Modern Toggle Switch --- */
+    .theme-toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-icon {
+      font-size: 14px;
+      transition: opacity 0.3s ease;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--btn-bg);
+      transition: .4s;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 12px;
+      width: 12px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-main);
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+    input:checked + .slider:before {
+      transform: translateX(16px);
+      background-color: #ffffff;
+    }
+
+    .controls { display: flex; justify-content: space-between; margin-bottom: 15px; }
+    .btn { background: var(--btn-bg); color: var(--text-main); border: 1px solid var(--border-color); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; width: 48%; transition: background 0.2s; }
+    .btn:hover { background: var(--btn-hover); }
+
+    .category { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin: 15px 0 8px 0; font-weight: bold; border-bottom: 1px dashed var(--border-color); padding-bottom: 3px; }
+    
+    .setting-group { margin-bottom: 10px; background: var(--panel-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); }
+    label { display: flex; align-items: center; font-size: 13px; cursor: pointer; font-weight: 500; }
+    input[type="checkbox"]:not(#themeToggle) { margin-right: 10px; cursor: pointer; accent-color: var(--accent); width: 16px; height: 16px; }
+    .subtext { font-size: 11px; color: var(--text-muted); margin-left: 26px; margin-top: 2px; line-height: 1.3; }
+
+    /* --- The Developer Footer --- */
+    .developer-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .author-name {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+    .author-name:hover {
+      color: var(--accent);
+    }
+    .contact-info {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+    .contact-info a:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+    .copyright {
+      margin-top: 6px;
+      font-size: 9px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>BlindForces <span style="font-size: 12px; color: var(--accent); display: block; font-weight: normal; margin-top: 2px;">Your ICPC Mode Simulator</span></h2>
+    
+    <!-- The New Toggle Switch -->
+    <div class="theme-toggle-container" title="Toggle Light/Dark Mode">
+      <span class="theme-icon" id="iconLight">☀️</span>
+      <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+      <span class="theme-icon" id="iconDark">🌙</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="enableAll">Enable All</button>
+    <button class="btn" id="disableAll">Disable All</button>
+  </div>
+  
+  <div class="category">Information Blackout</div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="hideStandings"> Hide Standings & Solves</label>
+    <div class="subtext">Removes leaderboards and participant solve counts.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="hideTags"> Hide Tags & Ratings</label>
+    <div class="subtext">Removes problem topics and difficulty ratings.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="hideTimeMemory"> Hide Limit Specs</label>
+    <div class="subtext">Hides Time/Memory limits from statements and dashboards.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="hideTutorials"> Hide Blogs & Editorials</label>
+    <div class="subtext">Removes all contest-related blog links, tutorials, and side attachments.</div>
+  </div>
+
+  <div class="category">Contest Simulation</div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="delayVerdicts"> Server Queue Delay</label>
+    <div class="subtext">Randomized 1-5 minute "Running..." delay on new submissions.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="strictVerdicts"> Strict ICPC Verdicts</label>
+    <div class="subtext">Hides test numbers, execution metrics, and compilation error logs.</div>
+  </div>
+
+  <div class="category">Hardcore Enforcers</div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="blockOthersSubmissions"> Block Others' Submissions</label>
+    <div class="subtext">Restricts access to other users' submission history pages.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="disableSubmissionUrl"> Lock Source Code URLs</label>
+    <div class="subtext">Disables viewing the source code of any specific submission.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="forceFileUpload"> Force File Upload</label>
+    <div class="subtext">Removes the text editor entirely.</div>
+  </div>
+  <div class="setting-group">
+    <label><input type="checkbox" id="filterLanguages"> Strict ICPC Languages</label>
+    <div class="subtext">Allows only standard C++, Java, Kotlin, and Python 3.</div>
+  </div>
+
+  <!-- The Developer Footer -->
+  <div class="developer-footer">
+    Crafted by <a href="https://www.linkedin.com/in/mohamedshams01/" target="_blank" class="author-name" title="Connect on LinkedIn">Mohamed Shams</a>
+    <div class="contact-info">
+      Contact: <a href="mailto:mohamedshamsc@gmail.com" title="Click to email or highlight to copy">mohamedshamsc@gmail.com</a>
+    </div>
+    <div class="copyright">© 2026 All rights reserved.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
